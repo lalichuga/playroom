@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parker's Playroom</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d1b;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#151b35;border-bottom:2px solid #755cff}
+h1{margin:0;color:#a996ff;font-size:32px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
+button{background:#282d50;color:white;border:1px solid #6656bd;padding:12px 17px;border-radius:12px;cursor:pointer;font-weight:bold}
+button:hover{background:#7055db}
+section{display:none;padding:22px;max-width:850px;margin:auto}
+section.active{display:block}
+.card{background:#171e36;padding:20px;border-radius:17px;margin:14px 0;border:1px solid #303b64}
+h2{color:#b4a5ff}
+input{max-width:100%}
+video{width:100%;border-radius:12px;background:#000}
+#study{background:#f5f6fa;color:#202b42;min-height:80vh;border-radius:15px;padding:25px}
+#study h2{color:#315b9a}
+#study button{background:#315b9a}
+.escape{background:#e44b66;border:none}
+.small{color:#aab5d4;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎮 PARKER'S PLAYROOM</h1>
+<p class="small">Your world. Your music. Your games.</p>
+</header>
+
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('music')">🎵 Music</button>
+<button onclick="show('movies')">🎬 Movies</button>
+<button onclick="show('games')">🎮 Games</button>
+<button class="escape" onclick="show('study')">📚 Teacher Escape</button>
+</nav>
+
+<section id="home" class="active">
+<div class="card">
+<h2>Welcome to Parker's Playroom!</h2>
+<p>Your personal entertainment station.</p>
+<p>Choose a room above and have fun!</p>
+</div>
+<div class="card">
+<h2>✨ What's inside?</h2>
+<p>🎵 Your own music player</p>
+<p>🎬 A movie player</p>
+<p>🎮 Fun mini games</p>
+<p>📚 A schoolwork-style study screen</p>
+</div>
+</section>
+
+<section id="music">
+<div class="card">
+<h2>🎵 Music Room</h2>
+<p>Add an audio file from your device.</p>
+<input type="file" id="audioFile" accept="audio/*">
+<audio id="audio" controls style="width:100%;margin-top:20px"></audio>
+</div>
+</section>
+
+<section id="movies">
+<div class="card">
+<h2>🎬 Movie Room</h2>
+<p>Choose a video file from your device.</p>
+<input type="file" id="videoFile" accept="video/*">
+<video id="movie" controls></video>
+</div>
+</section>
+
+<section id="games">
+<div class="card">
+<h2>🎮 Number Guessing Game</h2>
+<p>Guess a number between 1 and 20!</p>
+<input type="number" id="guess" min="1" max="20" placeholder="Your guess">
+<button onclick="checkGuess()">Guess!</button>
+<p id="result">Good luck!</p>
+<button onclick="resetGame()">New Game</button>
+</div>
+<div class="card">
+<h2>🖱️ Click Challenge</h2>
+<p>Click the button as many times as you can!</p>
+<h2 id="score">0</h2>
+<button onclick="addScore()">CLICK ME!</button>
+<button onclick="resetScore()">Reset</button>
+</div>
+</section>
+
+<section id="study">
+<h2>📚 My Learning Dashboard</h2>
+<p>Welcome back, Student!</p>
+<hr>
+<h3>Today's Learning</h3>
+<div class="card" style="background:#fff;color:#26334b">
+<h3>Reading and Math</h3>
+<p>Keep working hard and complete your assignments.</p>
+<p>Progress: <progress value="45" max="100"></progress> 45%</p>
+</div>
+<div class="card" style="background:#fff;color:#26334b">
+<h3>My Learning Notes</h3>
+<textarea placeholder="Write your notes here..." style="width:100%;height:100px"></textarea>
+</div>
+<button onclick="show('home')">Return Home</button>
+</section>
+
+<script>
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+document.getElementById('audioFile').addEventListener('change',e=>{
+if(e.target.files[0]){
+document.getElementById('audio').src=URL.createObjectURL(e.target.files[0]);
+}
+});
+
+document.getElementById('videoFile').addEventListener('change',e=>{
+if(e.target.files[0]){
+document.getElementById('movie').src=URL.createObjectURL(e.target.files[0]);
+}
+});
+
+let answer=Math.floor(Math.random()*20)+1;
+function checkGuess(){
+let g=Number(document.getElementById('guess').value);
+let r=document.getElementById('result');
+if(!g||g<1||g>20){r.textContent="Enter a number from 1 to 20!";return}
+if(g===answer)r.textContent="🎉 YOU GOT IT!";
+else r.textContent=g<answer?"Too low! Try again.":"Too high! Try again.";
+}
+function resetGame(){
+answer=Math.floor(Math.random()*20)+1;
+document.getElementById('result').textContent="New number! Guess again.";
+document.getElementById('guess').value="";
+}
+let points=0;
+function addScore(){
+points++;
+document.getElementById('score').textContent=points;
+}
+function resetScore(){
+points=0;
+document.getElementById('score').textContent=0;
+}
+</script>
+</body>
+</html>
